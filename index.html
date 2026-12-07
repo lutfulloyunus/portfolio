@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lutfullo Yunusxo'jayev</title>
+<meta name="claude:search" content="Uch tilli (o'zbek, rus, ingliz), kunduzgi va tungi rejimli dasturchi portfoliosi: ERP, diler savdo tizimi va ESP32 IoT qurilmalar. Oqib turuvchi animatsion fon ustida juda katta ism, ustma-ust taxlanadigan loyiha kartalari va batafsil oynalar, jadval yoki katak ko'rinishidagi arxiv, yo'nalish kartalari, yuguruvchi texnologiyalar qatori, tajriba chizig'i va 3D elektron plata. Developer portfolio, editorial personal website, multilingual resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an engineer's personal site, quiet, editorial
+   IDEA a studio monograph in numbered chapters, after the reference the person chose
+   PICTURE a flowing violet field behind the giant name; stacked project plates with live mock-ups; a 3D circuit board as the portrait
+   COLOUR night #08080a / day #f3f2ee, ink #efede8, lavender accent; project plates glow green, amber, blue
+   TYPE Geist 300-500, Instrument Serif italic accents, Geist Mono labels
+   LAYOUT side rail + centred 1280 column; phone: rail hidden, sections stack */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#08080a);--bg2:light-dark(#ebe9e3,#0c0c0f);--card:light-dark(#ffffff,#111114);--card2:light-dark(#f7f6f2,#16161a);--ink:light-dark(#111113,#efede8);--mute:light-dark(#5e5e66,#8e8d94);--dim:light-dark(#8c8b92,#5d5c63);--line:light-dark(#dcdad3,#efede817);--tint:light-dark(#1111130a,#ffffff0a);--tint2:light-dark(#1111131c,#ffffff1c);--glass:light-dark(#f3f2eecc,#111114b8);--acc:light-dark(#6a4fe0,#b9a7ff);--accbg:light-dark(#7b62ee,#b9a7ff);--onacc:light-dark(#fff,#0b0a10);--live:#3fd98b;--code:light-dark(#e6e4dd,#1c1c21)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+code{font:400 .86em "Geist Mono",monospace;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+em.s{font:italic 400 1.06em "Instrument Serif",Georgia,serif;color:var(--acc);letter-spacing:-.005em}
+.wrap{max-width:1280px;margin:0 auto}
+.band{padding:clamp(80px,10vw,150px) max(4vw,16px) 0;position:relative}
+.lbl{font:400 12px "Geist Mono",monospace;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.04em}
+.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h2{font:400 clamp(36px,5vw,68px)/1.02 "Geist",sans-serif;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.sub{color:var(--mute);max-width:34em;margin:0 0 56px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js .rv:not(.in){opacity:0;transform:translateY(28px);filter:blur(6px)}
+/* nav */
+.nav{position:fixed;inset:14px max(2.4vw,12px) auto;z-index:40;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;flex:none}
+.mono{width:40px;height:40px;border-radius:50%;border:1px solid var(--tint2);display:grid;place-items:center;font:500 12px "Geist Mono";background:var(--glass);backdrop-filter:blur(12px)}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;list-style:none;margin:0;padding:4px;gap:2px;border:1px solid var(--tint2);border-radius:99px;background:var(--glass);backdrop-filter:blur(14px)}
+.links a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:99px;text-decoration:none;font-size:14px;color:var(--mute);transition:background .2s,color .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--tint2);color:var(--ink)}
+.right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{display:flex;padding:3px;border:1px solid var(--tint2);border-radius:99px;background:var(--glass);backdrop-filter:blur(14px)}
+.lang button{min-width:40px;min-height:36px;border:0;border-radius:99px;background:none;color:var(--mute);font:400 12px "Geist Mono";cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--tint2);color:var(--ink)}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--tint2);background:var(--glass);backdrop-filter:blur(14px);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tbtn .sun{display:none}
+:root.is-dark .tbtn .sun{display:block}
+:root.is-dark .tbtn .moon{display:none}
+.talk{min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+/* side rail */
+.rail{position:fixed;left:max(1vw,10px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px;font:400 11px "Geist Mono";color:var(--mute);text-transform:uppercase;letter-spacing:.08em;pointer-events:none}
+.rail i{width:1px;height:56px;background:var(--tint2)}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* hero */
+.hero{min-height:max(100svh,720px);display:grid;grid-template-rows:auto 1fr auto;padding:92px max(4vw,16px) 40px;overflow:hidden;position:relative}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.meta{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;font:400 12px "Geist Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding-top:22px}
+.meta span:last-child{text-align:right}
+.meta b{color:var(--ink);font-weight:500}
+.name{align-self:center;margin:0;font:300 clamp(48px,11vw,176px)/.9 "Geist",sans-serif;letter-spacing:-.055em}
+.name span{display:block}
+.name span+span{text-align:right}
+.name i{font-style:normal;color:var(--acc)}
+.hbot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;align-items:end}
+.hbot p{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:24em}
+.now{border:1px solid var(--tint2);background:var(--glass);backdrop-filter:blur(14px);border-radius:14px;padding:12px 18px;min-width:240px;justify-self:center}
+.now small{display:flex;align-items:center;gap:8px;font:400 11px "Geist Mono";color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.now small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px #3fd98b33}
+.now b{font-weight:400;font-size:16px}
+.spin{width:112px;height:112px;position:relative;display:grid;place-items:center;text-decoration:none}
+.spin svg{position:absolute;inset:0;animation:rot 16s linear infinite;color:var(--mute)}
+.spin i{width:44px;height:44px;border-radius:50%;border:1px solid var(--tint2);display:grid;place-items:center;font-style:normal;background:var(--glass)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:-8px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;background:linear-gradient(180deg,var(--card),transparent)}
+.stat b{display:block;font:300 clamp(38px,4vw,58px)/1 "Geist";letter-spacing:-.04em;margin-bottom:30px}
+.stat span{color:var(--mute);font-size:13.5px}
+/* intro */
+.intro p{font:400 clamp(28px,3.4vw,46px)/1.18 "Geist",sans-serif;letter-spacing:-.03em;margin:0;max-width:21em}
+.intro .w{opacity:var(--o,.15);filter:blur(calc((1 - var(--o,.15))*3px));transition:opacity .35s,filter .35s}
+/* plates */
+.plates{display:grid;gap:0}
+.plate{position:sticky;top:96px;margin-bottom:40px;border-radius:24px;border:1px solid var(--line);background:var(--card);overflow:hidden;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:32px;padding:clamp(22px,2.8vw,40px);isolation:isolate;min-height:min(680px,calc(100svh - 130px));box-shadow:0 -30px 60px -30px #0008}
+.plate:nth-child(2){top:116px}.plate:nth-child(3){top:136px}
+.plate::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 90% 0%,var(--g) 0,transparent 65%),radial-gradient(40% 50% at 0% 100%,var(--g2) 0,transparent 75%);opacity:var(--go,.5)}
+:root:not(.is-dark) .plate{--go:.28;box-shadow:0 -20px 50px -30px #0003}
+.pinfo{display:flex;flex-direction:column;gap:16px}
+.ptop{display:flex;justify-content:space-between;font:400 12px "Geist Mono";color:var(--mute);text-transform:uppercase}
+.ptop b{font-weight:400;color:var(--gc)}
+.plate h3{font:400 clamp(44px,5.2vw,76px)/.95 "Geist",sans-serif;letter-spacing:-.045em;margin:auto 0 0}
+.plate p{margin:0;color:var(--mute);max-width:30em;font-size:15px}
+.kv{display:grid;margin:0;font-size:14px}
+.kv div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.kv dt{font:400 11.5px "Geist Mono";color:var(--dim);text-transform:uppercase;padding-top:2px}
+.kv dd{margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.nums b{display:block;font:300 30px/1 "Geist";letter-spacing:-.03em}
+.nums small{color:var(--mute);font-size:12px}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--tint2);text-decoration:none;font:500 14px "Geist";background:var(--tint);color:var(--ink);cursor:pointer}
+.pill.solid{background:var(--gc);color:#fff;border-color:transparent}
+.pill:hover{background:var(--tint2)}
+.pill.solid:hover{filter:brightness(1.1);background:var(--gc)}
+.stage{perspective:1600px;display:grid;place-items:center;position:relative;min-height:360px}
+.tilt{transform-style:preserve-3d;transition:transform .35s ease-out;transform:rotateY(-9deg) rotateX(4deg)}
+.combo{position:relative;width:100%}
+.combo .phone{position:absolute;right:-10px;bottom:-30px;width:150px;transform:translateZ(60px)}
+.note{font:400 11.5px "Geist Mono";color:var(--dim);margin:12px 0 0;text-align:center}
+/* mocks */
+.win{width:100%;background:#f7f8fa;color:#111826;border-radius:12px;overflow:hidden;font-size:12.5px;box-shadow:0 50px 90px -40px #000c,0 0 0 1px #0000001a}
+.win.dk{background:#0f1116;color:#e6e8ee}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#e8ebf0}
+.win.dk .bar{background:#191c23}
+.bar i{width:9px;height:9px;border-radius:50%;flex:none;background:#c9ced8}
+.win.dk .bar i{background:#3a3f4a}
+.bar span{margin:0 auto;background:#fff;border-radius:6px;padding:2px 14px;color:#5b6577;font:11.5px "Geist Mono";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.win.dk .bar span{background:#0f1116;color:#8a90a0}
+.app{display:grid;grid-template-columns:124px minmax(0,1fr);min-height:300px}
+.side{background:#10151c;color:#aab4c5;padding:14px 10px;display:grid;align-content:start;gap:3px}
+.side b{color:#fff;font:600 13px "Geist";margin:2px 8px 12px}
+.side span{padding:7px 9px;border-radius:8px}
+.side .on{background:#1f9e6a;color:#fff}
+.main{padding:16px;display:grid;gap:14px;align-content:start}
+.main h4{margin:0;font:600 14px "Geist"}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:#fff;border:1px solid #e3e8f0;border-radius:10px;padding:9px 11px}
+.kpis small{display:block;color:#5b6577;font-size:11px}
+.kpis strong{font:600 16px "Geist";white-space:nowrap}
+.rw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 40px;gap:10px;align-items:center;margin-bottom:8px}
+.rw em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw .tr{height:8px;background:#e6ebf3;border-radius:5px;overflow:hidden}
+.rw .tr b{display:block;height:100%;border-radius:5px;background:#1f9e6a}
+.rw span{text-align:right;font-variant-numeric:tabular-nums;color:#5b6577}
+.phone{width:min(270px,80%);background:linear-gradient(145deg,#2a2f3a,#0d1016);border-radius:40px;padding:10px;box-shadow:0 50px 90px -40px #000c,inset 0 0 0 1.5px #ffffff22}
+.scr{background:#f4f6fa;color:#111826;border-radius:31px;overflow:hidden;font-size:12px;min-height:440px;display:flex;flex-direction:column}
+.combo .scr{min-height:280px;border-radius:24px;font-size:9.5px}
+.combo .phone{border-radius:30px;padding:7px}
+.sb{display:flex;justify-content:space-between;padding:11px 20px 5px;font-weight:600;font-size:11.5px}
+.ah{color:#fff;padding:13px 16px 15px;margin:4px 9px 8px;border-radius:16px}
+.ah b{font:600 15px "Geist";display:block}
+.ah small{opacity:.9}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 11px;margin:0 9px 6px;background:#fff;border-radius:13px}
+.it i{width:34px;height:34px;border-radius:10px;background:#fff1e6;display:grid;place-items:center;font:normal 600 10.5px "Geist Mono";color:#d4561f}
+.it em{font-style:normal;display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{color:#5b6577}
+.it span{font-weight:600;white-space:nowrap}
+.scan{margin:auto 11px 13px;background:#111826;color:#fff;border-radius:15px;padding:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.dev{width:100%;background:linear-gradient(150deg,#16324a,#0c1a28);border-radius:20px;padding:22px;box-shadow:0 50px 90px -40px #000c,inset 0 1px 0 #ffffff22;color:#c6cfdd}
+.lcd{background:#1d5bd6;border:9px solid #1a1d24;border-radius:10px;padding:12px 14px;box-shadow:inset 0 0 30px #0007}
+.lcd pre{margin:0;font:500 clamp(14px,1.8vw,20px)/1.4 "Geist Mono",monospace;color:#e8f1ff;text-shadow:0 0 8px #bcd4ff99;letter-spacing:.08em;overflow:hidden;white-space:pre}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.part{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.35}
+.part b{display:block;color:#6fe3b0;font:500 12px "Geist Mono";margin-bottom:3px}
+.lora{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 11.5px "Geist Mono"}
+.lora span{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.lora i{flex:1 1 16px;min-width:12px;height:2px;background:repeating-linear-gradient(90deg,#6fe3b0 0 6px,transparent 6px 11px);background-size:22px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:22px 0}}
+/* a1 family */
+.fam{margin-top:clamp(60px,8vw,110px)}
+.fam h2{font-size:clamp(32px,4vw,54px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.mini .shot{padding:24px 24px 0;background:linear-gradient(160deg,var(--g),transparent 80%);height:250px;overflow:hidden}
+.mini .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mini .row{display:flex;justify-content:space-between;font:400 11.5px "Geist Mono";color:var(--mute);text-transform:uppercase}
+.mini .row b{font-weight:400;color:var(--acc)}
+.mini h3{font:400 34px/1 "Geist";letter-spacing:-.03em;margin:0}
+.mini p{margin:0;color:var(--mute);font-size:15px}
+.mini .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font:400 10.5px "Geist Mono";text-transform:uppercase;padding:4px 10px;border:1px solid var(--tint2);border-radius:99px;color:var(--mute);white-space:nowrap}
+.pos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);height:100%;font-size:11px;color:#111826;background:#fff;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 60px -30px #0009}
+.pos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;align-content:start;background:#f3f4f7}
+.pos .g div{background:#fff;border-radius:8px;padding:8px;min-height:50px;display:flex;flex-direction:column;justify-content:space-between}
+.pos .g b{font-weight:600}
+.pos .g small{color:#6b7280}
+.pos .ck{padding:10px;display:flex;flex-direction:column;gap:6px}
+.pos .ck p{margin:0;display:flex;justify-content:space-between;color:#111826;font-size:11px}
+.pos .ck .tot{margin-top:auto;background:#7b62ee;color:#fff;border-radius:8px;padding:8px;font-weight:600;display:flex;justify-content:space-between}
+.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:#fff;color:#111826;border-radius:12px 12px 0 0;padding:20px;height:100%;box-shadow:0 30px 60px -30px #0009}
+.qr svg{width:130px;height:130px}
+.qr .bc{height:56px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px);border-radius:2px}
+/* archive */
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ahead h2{margin:0}
+.ahead sup{font:400 14px "Geist Mono";color:var(--mute);vertical-align:top;margin-left:6px;letter-spacing:0}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:2px;padding:4px;border:1px solid var(--tint2);border-radius:99px}
+.seg button{min-height:38px;min-width:40px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--mute);font:400 14px "Geist";cursor:pointer;display:grid;place-items:center}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:400 11.5px "Geist Mono";color:var(--dim);text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:18px 12px;border-bottom:1px solid var(--line);vertical-align:middle;transition:background .2s}
+.tbl tr:hover td{background:var(--tint)}
+.tbl .no{font:400 12px "Geist Mono";color:var(--dim);width:3.5em}
+.tbl .nm{font-size:clamp(17px,1.6vw,21px);letter-spacing:-.015em}
+.tbl .nm small{display:block;color:var(--mute);font-size:13.5px;letter-spacing:0}
+.tbl .st,.tbl .ty,.tbl .yr{font:400 12.5px "Geist Mono";color:var(--mute);white-space:nowrap}
+.tbl .go{width:52px;text-align:right}
+.arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--tint2);display:inline-grid;place-items:center;text-decoration:none;color:var(--ink);font-size:14px}
+a.arrow:hover{background:var(--accbg);color:var(--onacc);border-color:transparent}
+span.arrow{color:var(--dim);font:400 9px "Geist Mono"}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.ac{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:170px}
+.ac .r{display:flex;justify-content:space-between;font:400 11.5px "Geist Mono";color:var(--dim)}
+.ac h3{margin:auto 0 0;font:400 19px "Geist";letter-spacing:-.015em;overflow-wrap:anywhere}
+.ac p{margin:0;color:var(--mute);font-size:13.5px}
+/* caps */
+.capg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cap{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card2);display:flex;flex-direction:column}
+.cap b{font:400 11.5px "Geist Mono";color:var(--dim)}
+.cap h3{font:500 19px "Geist";letter-spacing:-.02em;margin:26px 0 8px}
+.cap p{margin:0 0 18px;color:var(--mute);font-size:14px}
+.cap ul{list-style:none;margin:auto 0 0;padding:0;font-size:13.5px}
+.cap li{padding:9px 0;border-top:1px solid var(--line)}
+/* marquee */
+.marq{margin-top:clamp(80px,10vw,150px);padding:26px 0;overflow:hidden;border-block:1px solid var(--line)}
+.mrow{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mrow.r2{animation-direction:reverse;animation-duration:50s}
+.mrow span{font:400 clamp(40px,5.6vw,80px)/1.15 "Geist";letter-spacing:-.04em;white-space:nowrap;padding-right:.45em;display:flex;align-items:center;gap:.45em}
+.mrow span::after{content:"✦";font-size:.32em;color:var(--acc)}
+.mrow.r2 span{font:italic 400 clamp(40px,5.6vw,80px)/1.15 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--mute);letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* experience */
+.xpg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px}
+.xph{position:sticky;top:120px;align-self:start}
+.xph a{font:400 12px "Geist Mono";color:var(--mute);text-transform:uppercase;text-decoration:none}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:5px;top:10px;width:1px;height:var(--p,0%);max-height:calc(100% - 20px);background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.tl>li{position:relative;padding-bottom:46px}
+.tl>li::before{content:"";position:absolute;left:-30px;top:6px;width:11px;height:11px;border-radius:50%;border:1px solid var(--tint2);background:var(--bg);transition:background .3s,box-shadow .3s}
+.tl>li.lit::before{background:var(--accbg);border-color:var(--accbg);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.tl small{font:400 11.5px "Geist Mono";color:var(--mute);text-transform:uppercase}
+.tl h3{font:400 clamp(24px,2.2vw,30px)/1.15 "Geist";letter-spacing:-.03em;margin:4px 0 2px}
+.tl h3 em{font:italic 400 .82em "Instrument Serif",Georgia,serif;color:var(--acc);letter-spacing:0;margin-left:6px}
+.tl .where{font:400 10.5px "Geist Mono";color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.tl p{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:36em}
+/* about */
+.abg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.portrait{position:relative}
+.scene{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,light-dark(#e2dcff,#241d4d),light-dark(#f7f6f2,#0d0c12) 75%);border:1px solid var(--line)}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap2{display:flex;justify-content:space-between;font:400 11px "Geist Mono";color:var(--dim);text-transform:uppercase;margin-top:10px}
+.about h2{font-size:clamp(32px,3.8vw,52px)}
+.about p{color:var(--mute);margin:0 0 16px;max-width:38em}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;margin-top:28px;background:var(--card)}
+.facts3 div{padding:16px 18px}
+.facts3 div+div{border-left:1px solid var(--line)}
+.facts3 small{display:block;font:400 10.5px "Geist Mono";color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+/* contact */
+.contact h2{font-size:clamp(46px,7vw,104px);line-height:.98;letter-spacing:-.05em;margin-bottom:48px}
+.crow{display:flex;align-items:center;gap:clamp(24px,4vw,56px);flex-wrap:wrap}
+.blob{width:clamp(140px,13vw,170px);aspect-ratio:1;border-radius:50%;background:var(--accbg);color:var(--onacc);display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:500;font-size:15px;box-shadow:0 30px 80px -20px color-mix(in srgb,var(--acc) 70%,transparent);transition:transform .25s ease-out;flex:none;padding:16px}
+.big{display:block;font:400 clamp(26px,3.2vw,40px)/1.15 "Geist";letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere}
+.big:hover{color:var(--acc)}
+.smallk{display:inline-block;font:400 11.5px "Geist Mono";color:var(--mute);text-transform:uppercase;margin-top:8px;text-decoration:none}
+.smallk:hover{color:var(--ink)}
+.cbtn{border:0;background:none;color:var(--mute);font:400 11.5px "Geist Mono";text-transform:uppercase;cursor:pointer;padding:10px 0;text-decoration:underline;text-underline-offset:3px;display:block}
+.ok{min-height:1.4em;font:400 12px "Geist Mono";color:var(--live);margin:0}
+footer{padding:clamp(60px,8vw,110px) max(4vw,16px) 0;overflow:hidden;position:relative}
+footer::after{content:"";position:absolute;left:20%;right:20%;bottom:-120px;height:260px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 35%,transparent),transparent);pointer-events:none}
+.frow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;font:400 11.5px "Geist Mono";color:var(--mute);text-transform:uppercase;padding:24px 0;border-top:1px solid var(--line)}
+.frow .soc{display:flex;gap:18px;flex-wrap:wrap}
+.frow a{text-decoration:none}
+.frow a:hover{color:var(--ink)}
+.frow>a{text-align:right}
+.giant{font:400 clamp(64px,15.5vw,236px)/.8 "Geist";letter-spacing:-.06em;margin:8px 0 0;white-space:nowrap;background:linear-gradient(var(--tint2),transparent 92%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(14%);text-align:center}
+/* modal */
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:0;width:min(860px,calc(100% - 24px));max-height:calc(100svh - 40px)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
+.dlg{padding:clamp(22px,4vw,44px);overflow:auto;max-height:calc(100svh - 42px)}
+.dlg .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--tint2);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.dlg h3{font:400 clamp(36px,5vw,60px)/1 "Geist";letter-spacing:-.04em;margin:10px 0 14px}
+.dlg .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.dlg h4{font:400 11.5px "Geist Mono";text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.dlg ul{margin:0;padding:0;list-style:none}
+.dlg li{padding:10px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--mute);border-radius:50%;pointer-events:none;z-index:60;transition:width .2s,height .2s,margin .2s,background .2s;display:none}
+.cur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--ink)}
+.cur.big{width:66px;height:66px;margin:-33px 0 0 -33px;background:var(--tint)}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+@media(max-width:1180px){.links{display:none}.capg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.plate,.xpg,.abg{grid-template-columns:minmax(0,1fr)}.plate{position:relative;top:auto!important;min-height:0}.xph{position:static}.hbot{grid-template-columns:minmax(0,1fr) auto}.now{grid-column:1/-1;grid-row:1;justify-self:start}.rail{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:minmax(0,1fr)}.portrait{max-width:440px}}
+@media(max-width:600px){.talk,.bn{display:none}.meta{grid-template-columns:minmax(0,1fr)}.meta span:last-child{text-align:left}.meta span:nth-child(2){display:none}.spin{display:none}.hbot{grid-template-columns:minmax(0,1fr)}.name{font-size:13vw}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.parts,.capg,.dlg .cols{grid-template-columns:minmax(0,1fr)}.tbl .st,.tbl .ty,.tbl th:nth-child(3),.tbl th:nth-child(4){display:none}.tbl td{padding:14px 6px}.combo .phone{width:110px;right:-4px}.facts3{grid-template-columns:minmax(0,1fr)}.facts3 div+div{border-left:0;border-top:1px solid var(--line)}.frow{grid-template-columns:minmax(0,1fr)}.frow>a{text-align:left}.stat b{margin-bottom:16px}.qr svg{width:90px;height:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin svg,.mrow,.lora i{animation:none}.tilt,.blob,.rv{transition:none}.js .rv:not(.in){opacity:1;transform:none;filter:none}.intro .w{--o:1!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="#top"><span class="mono">LY</span><span class="bn">lutfulloyunus</span></a>
+  <ul class="links" id="links">
+    <li><a href="#work" data-i="nWork">Ishlar</a></li>
+    <li><a href="#archive" data-i="nArch">Arxiv</a></li>
+    <li><a href="#experience" data-i="nXp">Tajriba</a></li>
+    <li><a href="#about" data-i="nAbout">Men haqimda</a></li>
+  </ul>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Til / Язык / Language" id="lang"><button type="button" data-l="uz" aria-pressed="true">UZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tbtn" type="button" id="theme" aria-label="Dark / light"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="talk" href="#contact" data-i="talk">Gaplashamiz</a>
+  </div>
+</header>
+<div class="rail" aria-hidden="true"><span id="railN">00</span><i></i><span id="railT">Intro</span></div>
+
+<section class="hero" id="top" data-n="00" data-k="rIntro">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap meta" style="width:100%"><span data-i="role">Full-stack va IoT dasturchi</span><span><span data-i="loc">O'zbekiston</span> — <b id="clock">--:--</b></span><span data-i="since">2023 yildan · 20 loyiha</span></div>
+  <h1 class="wrap name" style="width:100%"><span>Lutfullo</span><span>Yunusxo'jaye<i>v</i></span></h1>
+  <div class="wrap hbot" style="width:100%">
+    <p data-i="hlead">Biznes uchun <em class="s">dastur va qurilmalar</em> yarataman — kassa va omborlar, diler ilovalari, bekatdagi tablolar.</p>
+    <div class="now"><small data-i="nowL">Hozir quryapman</small><b data-i="nowT">Non sexlari uchun ERP</b></div>
+    <a class="spin" href="#intro" aria-label="Scroll"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-family="Geist Mono" font-size="10" letter-spacing="2.4" fill="currentColor"><textPath href="#cp" id="spinT">PASTGA · PASTGA · PASTGA · </textPath></text></svg><i>↓</i></a>
+  </div>
+</section>
+
+<section class="band" id="intro" data-n="01" data-k="rHello" style="padding-top:20px">
+  <div class="wrap stats" id="stats"></div>
+  <div class="wrap intro" style="margin-top:clamp(80px,10vw,150px)">
+    <div class="lbl" data-i="l1">(01) — Salom</div>
+    <p id="introP"></p>
+  </div>
+</section>
+
+<section class="band" id="work" data-n="02" data-k="rWork"><div class="wrap">
+  <div class="rv"><div class="lbl" data-i="l2">(02) — Tanlangan ishlar</div>
+  <h2 data-i="wT">Men loyihalagan, <em class="s">qurgan</em> va yuritayotgan tizimlar.</h2>
+  <p class="sub" data-i="wS">Uchta yo'nalish — har biri boshidan oxirigacha: bazadan tortib agentning cho'ntagidagi ilovagacha, platadagi proshivkadan serverdagi API'gacha.</p></div>
+  <div class="plates">
+
+  <article class="plate" style="--g:#1f9e6a66;--g2:#0e5a3d55;--gc:#1fb978">
+    <div class="pinfo">
+      <div class="ptop"><span>01 / 03</span><b>SaaS · ERP</b></div>
+      <h3>Non ERP</h3>
+      <p data-i="c1P">Non va pechenye sexlari uchun ko'p korxonali tizim: xomashyodan pulgacha bitta joyda.</p>
+      <dl class="kv"><div><dt data-i="kR">Rol</dt><dd data-i="r1">Arxitektor · yakka dasturchi</dd></div><div><dt data-i="kY">Yil</dt><dd data-i="y1">2026 — hozir</dd></div><div><dt>Stack</dt><dd>Java 21 · Spring Boot 3 · PostgreSQL · React · Expo</dd></div></dl>
+      <div class="nums"><div><b>12</b><small data-i="n11">backend modul</small></div><div><b>3</b><small data-i="n12">ilova, bitta API</small></div><div><b>4</b><small data-i="n13">til</small></div></div>
+      <div class="pbtns"><button class="pill solid" type="button" data-case="0"><span data-i="cs">Batafsil</span> +</button></div>
+    </div>
+    <div class="stage"><div class="combo tilt" aria-hidden="true">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>erp.app/production</span></div>
+        <div class="app"><div class="side"><b>Non ERP</b><span data-i="m1">Xomashyo</span><span data-i="m2">Retsept</span><span class="on" data-i="m3">Ishlab chiqarish</span><span data-i="m4">Ombor</span><span data-i="m5">Yetkazish</span><span>POS</span><span data-i="m6">Kassa</span></div>
+        <div class="main"><h4 data-i="mT">Kunlik reja, 1-smena</h4><div class="kpis"><div><small data-i="k1">Reja</small><strong>3 940</strong></div><div><small data-i="k2">Tayyor</small><strong>2 870</strong></div><div><small data-i="k3">Un qoldig'i</small><strong>1,9 t</strong></div></div><div id="erpRows"></div></div></div>
+      </div>
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>5G</span></div><div class="ah" style="background:linear-gradient(135deg,#1fb978,#0e7a52)"><b data-i="courier">Yetkazuvchi</b><small data-i="route">Bugungi marshrut · 7 nuqta</small></div><div id="route"></div></div></div>
+    </div></div>
+  </article>
+
+  <article class="plate" style="--g:#ff7a2e66;--g2:#7a2a0e66;--gc:#f06a24">
+    <div class="pinfo">
+      <div class="ptop"><span>02 / 03</span><b data-i="t2">Savdo · Distributsiya</b></div>
+      <h3>A1 Dealer</h3>
+      <p data-i="c2P">Distributorlar uchun savdo tizimi: agent do'konda buyurtma oladi, tovarni shtrix-koddan topadi, hammasi server bilan sinxronlanadi.</p>
+      <dl class="kv"><div><dt data-i="kR">Rol</dt><dd data-i="r2">Server va Android ilova</dd></div><div><dt data-i="kY">Yil</dt><dd>2024 — 2026</dd></div><div><dt>Stack</dt><dd>Java · Spring Boot · MySQL · Android · ML Kit · Room</dd></div></dl>
+      <div class="nums"><div><b>2</b><small data-i="n21">server avlodi</small></div><div><b>1</b><small data-i="n22">agent ilovasi</small></div><div><b>0</b><small data-i="n23">internetsiz to'xtash</small></div></div>
+      <div class="pbtns"><button class="pill solid" type="button" data-case="1"><span data-i="cs">Batafsil</span> +</button></div>
+    </div>
+    <div class="stage"><div class="phone tilt" aria-hidden="true"><div class="scr">
+      <div class="sb"><span>9:41</span><span>5G</span></div>
+      <div class="ah" style="background:linear-gradient(135deg,#ff9a3c,#ff5a3c)"><b>A1 Dealer</b><small data-i="ph">Buyurtma #2418 · "Baraka" do'koni</small></div>
+      <div id="order"></div>
+      <div class="scan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M7 8v8M10 8v8M13 8v8M17 8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i="scan">Shtrix-kodni skanerlash</span></div>
+    </div></div></div>
+  </article>
+
+  <article class="plate" style="--g:#2f7bff66;--g2:#0b2f6e66;--gc:#2f7bff">
+    <div class="pinfo">
+      <div class="ptop"><span>03 / 03</span><b>IoT · ESP32</b></div>
+      <h3 data-i="c3T">Qurilmalar</h3>
+      <p data-i="c3P">Qozon datchigi, termo datchiklar, bekat tablolari va LoRa tarmog'i — hammasini bitta Flutter ilova Bluetooth orqali sozlaydi.</p>
+      <dl class="kv"><div><dt data-i="kR">Rol</dt><dd data-i="r3">Proshivka · sxema · ilova</dd></div><div><dt data-i="kY">Yil</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>C++ · ESP32 · NimBLE · LoRa · Flutter</dd></div></dl>
+      <div class="nums"><div><b>9</b><small data-i="n31">qurilma turi</small></div><div><b>6 h</b><small data-i="n32">OTA tekshiruvi</small></div><div><b>64</b><small data-i="n33">o'lchov navbatda</small></div></div>
+      <div class="pbtns"><a class="pill solid" href="https://github.com/lutfulloyunus/kozon-firmware-bin"><span data-i="openBin">Ochiq proshivkalar</span> ↗</a><button class="pill" type="button" data-case="2"><span data-i="cs">Batafsil</span> +</button></div>
+    </div>
+    <div class="stage"><div class="dev tilt" aria-hidden="true">
+      <div class="lcd"><pre id="lcd">IN   72.4°C  ▲
+OUT  55.1°C  WiFi</pre></div>
+      <div class="parts"><div class="part"><b>ESP32</b><span data-i="p1">BLE sozlash, OTA</span></div><div class="part"><b>2× DS18B20</b><span data-i="p2">Kirish va chiqish suvi</span></div><div class="part"><b>LCD 16×2</b><span data-i="p3">I2C, serverga yuboradi</span></div></div>
+      <div class="lora"><span>LTERMO</span><i></i><span>LoRa 433</span><i></i><span>LGW</span><i></i><span>WiFi → API</span></div>
+    </div></div>
+  </article>
+  </div>
+  <p class="note" data-i="sample">Maketlar sxematik chizilgan, raqamlar namuna</p>
+
+  <div class="fam">
+    <div class="rv"><div class="lbl">A1 · Desktop</div>
+    <h2 data-i="fT">Hammasi shu yerdan <em class="s">boshlangan</em>.</h2>
+    <p class="sub" data-i="fS">A1 oilasining birinchi mahsulotlari: do'kon va kafe uchun Windows dasturlari, shtrix-kod va QR bilan ishlash.</p></div>
+    <div class="duo">
+      <article class="mini rv" style="--g:#7b62ee55">
+        <div class="shot" aria-hidden="true"><div class="pos"><div class="g" id="posG"></div><div class="ck" id="posC"></div></div></div>
+        <div class="body"><div class="row"><b data-i="aK">Kafe · POS</b><span>2024</span></div><h3>A1 Kafe</h3><p data-i="aP">Kafe uchun desktop dastur: menyu, buyurtma va hisob bitta oynada.</p>
+        <div class="foot"><ul class="tags"><li>C#</li><li>WPF</li><li>.NET</li></ul><span class="smallk" data-i="priv">Yopiq repo</span></div></div>
+      </article>
+      <article class="mini rv" style="--g:#2f7bff44">
+        <div class="shot" aria-hidden="true"><div class="qr"><svg viewBox="0 0 29 29" id="qrS"></svg><div><b style="font:600 15px Geist">A1-000417</b><div style="color:#6b7280;margin:2px 0 10px">Coca-Cola 1,5 l</div><div class="bc"></div><div style="font:11px Geist Mono;margin-top:4px;letter-spacing:.2em">4 780123 000417</div></div></div></div>
+        <div class="body"><div class="row"><b data-i="bK">Ochiq kod</b><span>2024</span></div><h3 data-i="bT">Shtrix-kod va QR</h3><p data-i="bP">C# WPF'da shtrix-kod va QR-kod yaratish va o'qish — keyingi barcha savdo dasturlari uchun asos.</p>
+        <div class="foot"><ul class="tags"><li>C#</li><li>WPF</li><li>QR</li></ul><a class="smallk" href="https://github.com/lutfulloyunus/C-wpf-barcode---Qrcode">GitHub ↗</a></div></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="archive" data-n="03" data-k="rArch"><div class="wrap">
+  <div class="lbl" data-i="l3">(03) — Arxiv</div>
+  <div class="ahead"><h2><span data-i="aT">Qolgan <em class="s">hammasi</em></span><sup id="acount"></sup></h2>
+    <div class="ctrls"><div class="seg" id="filters" role="group"></div>
+    <div class="seg" id="view" role="group" aria-label="View"><button type="button" data-v="list" aria-pressed="true" aria-label="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-v="grid" aria-pressed="false" aria-label="Grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button></div></div>
+  </div>
+  <div id="alist" style="overflow-x:auto"><table class="tbl"><thead><tr><th>No.</th><th data-i="thP">Loyiha</th><th>Stack</th><th data-i="thT">Tur</th><th data-i="thY">Yil</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="agrid" class="agrid" hidden></div>
+</div></section>
+
+<section class="band" id="caps" data-n="04" data-k="rDo"><div class="wrap">
+  <div class="rv"><div class="lbl" data-i="l4">(04) — Nima qilaman</div>
+  <h2 data-i="dT">Bitta odam, <em class="s">butun</em> mahsulot.</h2></div>
+  <div class="capg" id="capg" style="margin-top:44px"></div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="mrow" id="m1"></div><div class="mrow r2" id="m2"></div></div>
+
+<section class="band" id="experience" data-n="05" data-k="rXp"><div class="wrap xpg">
+  <div class="xph rv"><div class="lbl" data-i="l5">(05) — Tajriba</div><h2 data-i="xT">Qayerda <em class="s">qurganman</em>.</h2><a href="https://github.com/lutfulloyunus" data-i="xL">To'liq tarix GitHub'da ↗</a></div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band about" id="about" data-n="06" data-k="rAbout"><div class="wrap abg">
+  <div class="portrait"><div class="scene" id="scene" role="img" aria-label="3D circuit board"><canvas id="gl"></canvas></div><div class="cap2"><span>lutfulloyunus</span><span>ESP32 · LoRa · BLE</span></div></div>
+  <div class="rv">
+    <div class="lbl" data-i="l6">(06) — Men haqimda</div>
+    <h2 data-i="abT">Ishlaydigan <em class="s">tizimlar</em>, xalaqit bermaydigan ekranlar.</h2>
+    <p data-i="ab1">Yo'lim 2023 yilda do'kon uchun yozilgan birinchi savdo dasturidan boshlandi. Keyin kafe dasturi, shtrix-kod va QR, diler agentlari uchun Android ilova va uning serveri keldi.</p>
+    <p data-i="ab2">Bugun men baza va serverdan tortib veb, mobil ilova va platadagi proshivkagacha yozaman. Pul hech qachon <code>double</code>da saqlanmaydi, ombor qoldig'i faqat jurnal orqali o'zgaradi, qurilma yangilanish ishlamasa o'zi eski versiyaga qaytadi.</p>
+    <p data-i="ab3">Hozir non sexlari uchun ERP va IoT qurilmalar ustida ishlayapman va yangi loyihalarga ochiqman.</p>
+    <div class="facts3"><div><small data-i="fa1">Joylashuv</small><span data-i="fa1v">O'zbekiston</span></div><div><small data-i="fa2">Ish</small><span data-i="fa2v">Loyiha asosida</span></div><div><small data-i="fa3">Yo'nalish</small><span>ERP · Mobile · IoT</span></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact" data-n="07" data-k="rContact"><div class="wrap">
+  <div class="lbl" data-i="l7">(07) — Aloqa</div>
+  <h2 class="rv" data-i="cT">Biznesingizga <em class="s">dastur</em> kerakmi?</h2>
+  <div class="crow">
+    <a class="blob" id="blob" href="https://t.me/lutfulloyunus" data-i="cB">Bog'lanish</a>
+    <div>
+      <a class="big" href="https://t.me/lutfulloyunus">@lutfulloyunus</a>
+      <a class="smallk" href="https://github.com/lutfulloyunus" data-i="orGh">Yoki GitHub'da ko'ring ↗</a>
+      <button class="cbtn" type="button" id="copy" data-i="copy">Telegram havolasini nusxalash</button>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap frow"><div class="soc"><a href="https://t.me/lutfulloyunus">Telegram</a><a href="https://github.com/lutfulloyunus">GitHub</a></div><span><span data-i="lt">Mahalliy vaqt</span> <span id="clock2">--:--</span> (UTC+5) · © <span id="yr"></span> lutfulloyunus</span><a href="#top" data-i="top">Yuqoriga ↑</a></div>
+  <p class="giant" aria-hidden="true">Yunusxo'jayev</p>
+</footer>
+
+<dialog id="dlg"><div class="dlg"><button class="x" type="button" id="dlgX" aria-label="Close">×</button><div id="dlgB"></div></div></dialog>
+
+<script>
+{
+const T={
+uz:{nWork:"Ishlar",nArch:"Arxiv",nXp:"Tajriba",nAbout:"Men haqimda",talk:"Gaplashamiz",role:"Full-stack va IoT dasturchi",loc:"Toshkent",since:"2023 yildan · 20 loyiha",
+hlead:"Biznes uchun <em class=\"s\">dastur va qurilmalar</em> yarataman — kassa va omborlar, diler ilovalari, bekatdagi tablolar.",nowL:"Hozir quryapman",nowT:"Non sexlari uchun ERP",spin:"PASTGA · PASTGA · PASTGA · ",
+rIntro:"Kirish",rHello:"Salom",rWork:"Ishlar",rArch:"Arxiv",rDo:"Imkoniyatlar",rXp:"Tajriba",rAbout:"Men haqimda",rContact:"Aloqa",
+st:[["20","GitHub'dagi loyihalar"],["3+","yil savdo tizimlarida"],["9","qurilma turi, bitta ilova"],["12","ERP backend modullari"]],
+l1:"(01) — Salom",intro:"Men Lutfullo, full-stack va IoT dasturchiman. 2023 yildan beri chalkash real jarayonlarni — do'kon kassalari, diler buyurtmalari, qozon datchiklari, bekat tablolari — odamlar ishonadigan tinch va tez tizimlarga aylantiraman.",
+l2:"(02) — Tanlangan ishlar",wT:"Men loyihalagan, <em class=\"s\">qurgan</em> va yuritayotgan tizimlar.",wS:"Uchta yo'nalish — har biri boshidan oxirigacha: bazadan tortib agentning cho'ntagidagi ilovagacha, platadagi proshivkadan serverdagi API'gacha.",
+kR:"Rol",kY:"Yil",r1:"Arxitektor · yakka dasturchi",y1:"2026 — hozir",r2:"Server va Android ilova",r3:"Proshivka · sxema · ilova",t2:"Savdo · Distributsiya",cs:"Batafsil",
+c1P:"Non va pechenye sexlari uchun ko'p korxonali tizim: xomashyodan pulgacha bitta joyda.",n11:"backend modul",n12:"ilova, bitta API",n13:"til",
+m1:"Xomashyo",m2:"Retsept",m3:"Ishlab chiqarish",m4:"Ombor",m5:"Yetkazish",m6:"Kassa",mT:"Kunlik reja, 1-smena",k1:"Reja",k2:"Tayyor",k3:"Un qoldig'i",erp:["Patir non","Buxanka","Lavash","Pechenye","Somsa xamiri"],courier:"Yetkazuvchi",route:"Bugungi marshrut · 7 nuqta",stops:["Chilonzor 9","Yunusobod 4","Sergeli 2"],
+c2P:"Distributorlar uchun savdo tizimi: agent do'konda buyurtma oladi, tovarni shtrix-koddan topadi, hammasi server bilan sinxronlanadi.",n21:"server avlodi",n22:"agent ilovasi",n23:"internetsiz to'xtash",ph:"Buyurtma #2418 · \"Baraka\" do'koni",scan:"Shtrix-kodni skanerlash",total:"Jami, so'm",pcs:"dona",kinds:"4 xil tovar",
+c3T:"Qurilmalar",c3P:"Qozon datchigi, termo datchiklar, bekat tablolari va LoRa tarmog'i — hammasini bitta Flutter ilova Bluetooth orqali sozlaydi.",n31:"qurilma turi",n32:"OTA tekshiruvi",n33:"o'lchov navbatda",openBin:"Ochiq proshivkalar",p1:"BLE sozlash, OTA",p2:"Kirish va chiqish suvi",p3:"I2C, serverga yuboradi",
+sample:"Maketlar sxematik chizilgan, raqamlar namuna",fT:"Hammasi shu yerdan <em class=\"s\">boshlangan</em>.",fS:"A1 oilasining birinchi mahsulotlari: do'kon va kafe uchun Windows dasturlari, shtrix-kod va QR bilan ishlash.",
+aK:"Kafe · POS",aP:"Kafe uchun desktop dastur: menyu, buyurtma va hisob bitta oynada.",priv:"Yopiq repo",bK:"Ochiq kod",bT:"Shtrix-kod va QR",bP:"C# WPF'da shtrix-kod va QR-kod yaratish va o'qish — keyingi barcha savdo dasturlari uchun asos.",
+menu:[["Osh","45 000"],["Lag'mon","38 000"],["Choy","5 000"],["Somsa","9 000"],["Salat","22 000"],["Non","4 000"]],chk:"Stol 4",
+l3:"(03) — Arxiv",aT:"Qolgan <em class=\"s\">hammasi</em>",thP:"Loyiha",thT:"Tur",thY:"Yil",cats:["Hammasi","Savdo","Ilovalar","IoT","Botlar"],types:["","SAVDO","ILOVA","IoT","BOT"],
+l4:"(04) — Nima qilaman",dT:"Bitta odam, <em class=\"s\">butun</em> mahsulot.",
+caps:[["Mahsulot muhandisligi","Egasi bilan suhbatdan biznes har kuni ishlatadigan tizimgacha — ko'p korxonali, rollar va hisobotlar bilan.",["Domen modellash","Ko'p korxonali SaaS","Hisobot va eksport"]],["Backend va ma'lumotlar","Yuk ostida ham bir xil ishlaydigan API'lar: aniq pul, jurnal orqali qoldiq.",["Spring Boot · Java 21","PostgreSQL · MySQL","Flyway · Redis"]],["Mobil, desktop va veb","Kassir, agent va yetkazuvchi o'rgatishsiz tushunadigan ekranlar.",["Android · Flutter · Expo","React · TypeScript","C# WPF"]],["Qurilmalar va IoT","Datchik, tablo va gateway'lar uchun proshivka — xavfsiz va masofadan yangilanadigan.",["ESP32 · C++","BLE · LoRa","GitHub OTA"]]],
+l5:"(05) — Tajriba",xT:"Qayerda <em class=\"s\">qurganman</em>.",xL:"To'liq tarix GitHub'da ↗",
+xp:[["2026 — hozir","Non ERP","Arxitektor va dasturchi","SaaS · ishlab chiqarish","Non sexlari uchun ko'p korxonali ERP: 12 modul, veb, superadmin va yetkazuvchi ilovasi.",["Java 21","Spring Boot 3","PostgreSQL","React","Expo"]],["2026","IoT qurilmalar","Proshivka muhandisi","ESP32 · LoRa · BLE","Qozon, termo, tablo va LoRa qurilmalari, bitta Flutter sozlash ilovasi va GitHub orqali OTA.",["C++","ESP32","LoRa","Flutter"]],["2024 — 2026","A1 Dealer","Server va Android","Distributsiya","Agent ilovasi: oflayn baza, kamera orqali skaner. Server V2 sifatida qaytadan yozildi.",["Java","Android","Spring Boot","MySQL"]],["2024","A1 Kafe","Desktop dasturchi","Kafe · POS","Kafe uchun Windows dasturi, shtrix-kod va QR bilan ishlash.",["C#","WPF"]],["2023","A1 Magazin","Birinchi mahsulot","Chakana savdo","Do'kon uchun savdo dasturi — A1 oilasi shu yerdan boshlandi.",["Desktop","SQL"]]],
+l6:"(06) — Men haqimda",abT:"Ishlaydigan <em class=\"s\">tizimlar</em>, xalaqit bermaydigan ekranlar.",ab1:"Yo'lim 2023 yilda do'kon uchun yozilgan birinchi savdo dasturidan boshlandi. Keyin kafe dasturi, shtrix-kod va QR, diler agentlari uchun Android ilova va uning serveri keldi.",ab2:"Bugun men baza va serverdan tortib veb, mobil ilova va platadagi proshivkagacha yozaman. Pul hech qachon <code>double</code>da saqlanmaydi, ombor qoldig'i faqat jurnal orqali o'zgaradi, qurilma yangilanish ishlamasa o'zi eski versiyaga qaytadi.",ab3:"Hozir non sexlari uchun ERP va IoT qurilmalar ustida ishlayapman va yangi loyihalarga ochiqman.",fa1:"Joylashuv",fa1v:"O'zbekiston",fa2:"Ish",fa2v:"Loyiha asosida",fa3:"Yo'nalish",
+l7:"(07) — Aloqa",cT:"Biznesingizga <em class=\"s\">dastur</em> kerakmi?",cB:"Bog'lanish",orGh:"Yoki GitHub'da ko'ring ↗",copy:"Telegram havolasini nusxalash",copied:"Havola nusxalandi",nocopy:"Nusxalab bo'lmadi: t.me/lutfulloyunus",lt:"Mahalliy vaqt",top:"Yuqoriga ↑",
+dW:"Nima qiladi",dU:"Ichida"},
+ru:{nWork:"Работы",nArch:"Архив",nXp:"Опыт",nAbout:"Обо мне",talk:"Обсудить",role:"Full-stack и IoT разработчик",loc:"Ташкент",since:"С 2023 года · 20 проектов",
+hlead:"Создаю <em class=\"s\">софт и устройства</em> для бизнеса — кассы и склады, приложения для дилеров, табло на остановках.",nowL:"Сейчас строю",nowT:"ERP для пекарен",spin:"ВНИЗ · ВНИЗ · ВНИЗ · ВНИЗ · ",
+rIntro:"Интро",rHello:"Привет",rWork:"Работы",rArch:"Архив",rDo:"Что я делаю",rXp:"Опыт",rAbout:"Обо мне",rContact:"Контакты",
+st:[["20","проектов на GitHub"],["3+","года в торговых системах"],["9","типов устройств, одно приложение"],["12","модулей бэкенда ERP"]],
+l1:"(01) — Привет",intro:"Я Лутфулло, full-stack и IoT разработчик. С 2023 года превращаю запутанные реальные процессы — кассы магазинов, заказы дилеров, датчики котлов, табло остановок — в спокойные быстрые системы, которым доверяют люди.",
+l2:"(02) — Избранные работы",wT:"Системы, которые я спроектировал, <em class=\"s\">построил</em> и веду.",wS:"Три направления — каждое от начала до конца: от базы данных до приложения в кармане агента, от прошивки на плате до API на сервере.",
+kR:"Роль",kY:"Год",r1:"Архитектор · единственный разработчик",y1:"2026 — сейчас",r2:"Сервер и Android-приложение",r3:"Прошивка · схемы · приложение",t2:"Торговля · Дистрибуция",cs:"Подробнее",
+c1P:"Мультитенантная система для хлебных и кондитерских цехов: от сырья до денег в одном месте.",n11:"модулей бэкенда",n12:"приложения, один API",n13:"языка",
+m1:"Сырьё",m2:"Рецепты",m3:"Производство",m4:"Склад",m5:"Доставка",m6:"Касса",mT:"План на день, 1-я смена",k1:"План",k2:"Готово",k3:"Мука",erp:["Лепёшка патир","Буханка","Лаваш","Печенье","Тесто для самсы"],courier:"Курьер",route:"Маршрут на сегодня · 7 точек",stops:["Чиланзар 9","Юнусабад 4","Сергели 2"],
+c2P:"Система продаж для дистрибьюторов: агент принимает заказ в магазине, находит товар по штрихкоду, всё синхронизируется с сервером.",n21:"поколения сервера",n22:"приложение агента",n23:"простоев без интернета",ph:"Заказ #2418 · магазин «Барака»",scan:"Сканировать штрихкод",total:"Итого, сум",pcs:"шт",kinds:"4 позиции",
+c3T:"Устройства",c3P:"Датчик котла, термодатчики, табло остановок и сеть LoRa — всё настраивается одним Flutter-приложением по Bluetooth.",n31:"типов устройств",n32:"проверка OTA",n33:"замеров в очереди",openBin:"Открытые прошивки",p1:"Настройка по BLE, OTA",p2:"Вход и выход воды",p3:"I2C, отправка на сервер",
+sample:"Макеты схематичные, цифры для примера",fT:"С этого всё <em class=\"s\">началось</em>.",fS:"Первые продукты семейства A1: программы для магазина и кафе под Windows, работа со штрихкодами и QR.",
+aK:"Кафе · POS",aP:"Десктоп-программа для кафе: меню, заказы и расчёт в одном окне.",priv:"Закрытый репо",bK:"Открытый код",bT:"Штрихкоды и QR",bP:"Генерация и чтение штрихкодов и QR на C# WPF — основа для всех следующих торговых программ.",
+menu:[["Плов","45 000"],["Лагман","38 000"],["Чай","5 000"],["Самса","9 000"],["Салат","22 000"],["Лепёшка","4 000"]],chk:"Стол 4",
+l3:"(03) — Архив",aT:"Всё <em class=\"s\">остальное</em>",thP:"Проект",thT:"Тип",thY:"Год",cats:["Все","Торговля","Приложения","IoT","Боты"],types:["","ТОРГОВЛЯ","ПРИЛОЖЕНИЕ","IoT","БОТ"],
+l4:"(04) — Что я делаю",dT:"Один человек, <em class=\"s\">весь</em> продукт.",
+caps:[["Продуктовая разработка","От разговора с владельцем до системы, на которой бизнес работает каждый день — мультитенантность, роли, отчёты.",["Моделирование домена","Мультитенантный SaaS","Отчёты и экспорт"]],["Бэкенд и данные","API, которые ведут себя одинаково под нагрузкой: точные деньги, остатки через журнал.",["Spring Boot · Java 21","PostgreSQL · MySQL","Flyway · Redis"]],["Мобильные, десктоп и веб","Экраны, которые кассир, агент и курьер понимают без обучения.",["Android · Flutter · Expo","React · TypeScript","C# WPF"]],["Устройства и IoT","Прошивки для датчиков, табло и шлюзов — защищённые и обновляемые удалённо.",["ESP32 · C++","BLE · LoRa","GitHub OTA"]]],
+l5:"(05) — Опыт",xT:"Где я <em class=\"s\">строил</em>.",xL:"Полная история на GitHub ↗",
+xp:[["2026 — сейчас","Non ERP","Архитектор и разработчик","SaaS · производство","Мультитенантная ERP для пекарен: 12 модулей, веб, суперадмин и приложение курьера.",["Java 21","Spring Boot 3","PostgreSQL","React","Expo"]],["2026","IoT-устройства","Инженер прошивок","ESP32 · LoRa · BLE","Котёл, термо, табло и LoRa-устройства, одно Flutter-приложение настройки и OTA через GitHub.",["C++","ESP32","LoRa","Flutter"]],["2024 — 2026","A1 Dealer","Сервер и Android","Дистрибуция","Приложение агента: офлайн-база, сканер через камеру. Сервер переписан как V2.",["Java","Android","Spring Boot","MySQL"]],["2024","A1 Kafe","Десктоп-разработчик","Кафе · POS","Программа для кафе под Windows, штрихкоды и QR.",["C#","WPF"]],["2023","A1 Magazin","Первый продукт","Розница","Программа для магазина — с неё началось семейство A1.",["Desktop","SQL"]]],
+l6:"(06) — Обо мне",abT:"Работающие <em class=\"s\">системы</em>, экраны без лишнего.",ab1:"Мой путь начался в 2023 году с первой программы для магазина. Затем были программа для кафе, штрихкоды и QR, Android-приложение для торговых агентов и его сервер.",ab2:"Сегодня я пишу всё — от базы и сервера до веба, мобильного приложения и прошивки на плате. Деньги никогда не хранятся в <code>double</code>, остатки меняются только через журнал, а устройство само откатывается, если обновление не заработало.",ab3:"Сейчас работаю над ERP для пекарен и IoT-устройствами и открыт для новых проектов.",fa1:"Где",fa1v:"Узбекистан",fa2:"Формат",fa2v:"Проектная работа",fa3:"Фокус",
+l7:"(07) — Контакты",cT:"Бизнесу нужен <em class=\"s\">софт</em>?",cB:"Связаться",orGh:"Или смотрите GitHub ↗",copy:"Скопировать ссылку на Telegram",copied:"Ссылка скопирована",nocopy:"Не удалось скопировать: t.me/lutfulloyunus",lt:"Местное время",top:"Наверх ↑",
+dW:"Что делает",dU:"Под капотом"},
+en:{nWork:"Work",nArch:"Archive",nXp:"Experience",nAbout:"About",talk:"Let's talk",role:"Full-stack & IoT developer",loc:"Tashkent",since:"Since 2023 · 20 projects",
+hlead:"I design and build <em class=\"s\">software and devices</em> for business — tills and warehouses, dealer apps, signs at the bus stop.",nowL:"Now building",nowT:"ERP for bakeries",spin:"SCROLL · SCROLL · SCROLL · ",
+rIntro:"Intro",rHello:"Hello",rWork:"Selected work",rArch:"Archive",rDo:"Capabilities",rXp:"Experience",rAbout:"About",rContact:"Contact",
+st:[["20","projects on GitHub"],["3+","years in sales systems"],["9","device types, one app"],["12","ERP backend modules"]],
+l1:"(01) — Hello",intro:"I'm Lutfullo, a full-stack and IoT developer. Since 2023 I've been turning messy real-world operations — shop tills, dealer orders, boiler sensors, bus-stop signs — into calm, fast systems that people trust.",
+l2:"(02) — Selected work",wT:"Systems I designed, <em class=\"s\">built</em> and still run.",wS:"Three directions — each end to end: from the database to the app in an agent's pocket, from firmware on the board to the API on the server.",
+kR:"Role",kY:"Year",r1:"Architect · solo engineer",y1:"2026 — now",r2:"Server and Android app",r3:"Firmware · circuits · app",t2:"Sales · Distribution",cs:"Case study",
+c1P:"A multi-tenant system for bread and cookie bakeries: from raw materials to money in one place.",n11:"backend modules",n12:"apps, one API",n13:"languages",
+m1:"Materials",m2:"Recipes",m3:"Production",m4:"Stock",m5:"Delivery",m6:"Cash desk",mT:"Daily plan, shift 1",k1:"Plan",k2:"Done",k3:"Flour left",erp:["Patyr bread","Loaf","Lavash","Cookies","Samsa dough"],courier:"Courier",route:"Today's route · 7 stops",stops:["Chilanzar 9","Yunusabad 4","Sergeli 2"],
+c2P:"A sales system for distributors: the agent takes orders in the store, finds goods by barcode, and everything syncs with the server.",n21:"server generations",n22:"agent app",n23:"stops without internet",ph:"Order #2418 · \"Baraka\" store",scan:"Scan barcode",total:"Total, UZS",pcs:"pcs",kinds:"4 items",
+c3T:"Devices",c3P:"Boiler sensor, thermo sensors, bus-stop signs and a LoRa network — one Flutter app configures them all over Bluetooth.",n31:"device types",n32:"OTA check",n33:"readings queued",openBin:"Open firmware",p1:"BLE setup, OTA",p2:"Inlet and outlet water",p3:"I2C, posts to server",
+sample:"Mock-ups are schematic, figures are samples",fT:"Where it all <em class=\"s\">started</em>.",fS:"The first A1 products: Windows apps for shops and cafés, working with barcodes and QR codes.",
+aK:"Café · POS",aP:"A desktop app for cafés: menu, orders and the bill in one window.",priv:"Private repo",bK:"Open source",bT:"Barcodes & QR",bP:"Generating and reading barcodes and QR codes in C# WPF — the base for every sales app after it.",
+menu:[["Plov","45 000"],["Lagman","38 000"],["Tea","5 000"],["Samsa","9 000"],["Salad","22 000"],["Bread","4 000"]],chk:"Table 4",
+l3:"(03) — Archive",aT:"Everything <em class=\"s\">else</em>",thP:"Project",thT:"Type",thY:"Year",cats:["All","Sales","Apps","IoT","Bots"],types:["","SALES","APP","IoT","BOT"],
+l4:"(04) — What I do",dT:"One person, the <em class=\"s\">whole</em> product.",
+caps:[["Product engineering","From a conversation with the owner to the system the business runs on every day — multi-tenant, with roles and reports.",["Domain modelling","Multi-tenant SaaS","Reports and export"]],["Backend & data","APIs that behave the same under load: exact money, stock through a ledger.",["Spring Boot · Java 21","PostgreSQL · MySQL","Flyway · Redis"]],["Mobile, desktop & web","Screens a cashier, an agent or a courier understands without training.",["Android · Flutter · Expo","React · TypeScript","C# WPF"]],["Devices & IoT","Firmware for sensors, signs and gateways — secure and updated over the air.",["ESP32 · C++","BLE · LoRa","GitHub OTA"]]],
+l5:"(05) — Experience",xT:"Where I've been <em class=\"s\">building</em>.",xL:"Full history on GitHub ↗",
+xp:[["2026 — now","Non ERP","Architect & developer","SaaS · manufacturing","Multi-tenant ERP for bakeries: 12 modules, web, super-admin and a courier app.",["Java 21","Spring Boot 3","PostgreSQL","React","Expo"]],["2026","IoT devices","Firmware engineer","ESP32 · LoRa · BLE","Boiler, thermo, sign and LoRa devices, one Flutter setup app and OTA via GitHub.",["C++","ESP32","LoRa","Flutter"]],["2024 — 2026","A1 Dealer","Server & Android","Distribution","Agent app with offline DB and camera scanning. Server rewritten as V2.",["Java","Android","Spring Boot","MySQL"]],["2024","A1 Kafe","Desktop developer","Café · POS","Windows app for cafés, barcodes and QR.",["C#","WPF"]],["2023","A1 Magazin","First product","Retail","A shop sales app — where the A1 family began.",["Desktop","SQL"]]],
+l6:"(06) — About",abT:"Systems that <em class=\"s\">work</em>, screens that don't get in the way.",ab1:"My path started in 2023 with a first sales app for a shop. Then came a café app, barcodes and QR, an Android app for sales agents and its server.",ab2:"Today I write all of it — from database and server to web, mobile app and firmware on the board. Money is never stored as a <code>double</code>, stock changes only through a ledger, and a device rolls itself back if an update fails.",ab3:"Right now I'm working on an ERP for bakeries and IoT devices, and I'm open to the next project.",fa1:"Based in",fa1v:"Uzbekistan",fa2:"Working",fa2v:"Project-based",fa3:"Focus",
+l7:"(07) — Contact",cT:"Does your business need <em class=\"s\">software?</em>",cB:"Get in touch",orGh:"Or browse my GitHub ↗",copy:"Copy Telegram link",copied:"Link copied",nocopy:"Couldn't copy: t.me/lutfulloyunus",lt:"Local time",top:"Back to top ↑",
+dW:"What it does",dU:"Under the hood"}
+};
+const CASES=[
+ {tag:"Case study 01 — SaaS · ERP",t:"Non ERP",
+  d:["Non va pechenye sexlari uchun ko'p korxonali SaaS: xomashyo → retsept → ishlab chiqarish → ombor → yetkazish → sotuv → pul.","Мультитенантный SaaS для хлебных и кондитерских цехов: сырьё → рецепт → производство → склад → доставка → продажи → деньги.","Multi-tenant SaaS for bread and cookie bakeries: materials → recipe → production → stock → delivery → sales → money."],
+  w:[["Kunlik ishlab chiqarish rejasi, partiya va smenalar","Ombor, xarid va inventarizatsiya","Buyurtma, yuk varaqasi, POS va qaytarish","Kassa, valyuta, qarz va ish haqi","Telegram va SMS bildirishnomalar, etiketka va shtrix-kod"],["План производства, партии и смены","Склад, закупки и инвентаризация","Заказы, накладные, POS и возвраты","Касса, валюта, долги и зарплата","Уведомления в Telegram и SMS, этикетки и штрихкоды"],["Daily production plans, batches and shifts","Stock, purchasing and stock-takes","Orders, waybills, POS and returns","Cash, currency, debts and payroll","Telegram and SMS notifications, labels and barcodes"]],
+  u:[["Modulli monolit: 12 modul faqat ochiq interfeys orqali gaplashadi","company_id + PostgreSQL Row Level Security, har repozitoriy uchun izolyatsiya testi","Pul BigDecimal / NUMERIC(19,4), kurs hujjatda muzlatiladi","OpenAPI'dan generatsiya qilingan API mijozi; veb PWA, superadmin, Expo ilova","Testcontainers, Playwright, Maestro; Docker Compose va GitHub Actions"],["Модульный монолит: 12 модулей общаются только через открытые интерфейсы","company_id + PostgreSQL Row Level Security, тест изоляции для каждого репозитория","Деньги в BigDecimal / NUMERIC(19,4), курс фиксируется в документе","Клиент API генерируется из OpenAPI; веб PWA, суперадмин, приложение Expo","Testcontainers, Playwright, Maestro; Docker Compose и GitHub Actions"],["Modular monolith: 12 modules talk only through public interfaces","company_id + PostgreSQL Row Level Security, an isolation test per repository","Money as BigDecimal / NUMERIC(19,4), rate frozen on each document","API client generated from OpenAPI; web PWA, super-admin, Expo app","Testcontainers, Playwright, Maestro; Docker Compose and GitHub Actions"]]},
+ {tag:"Case study 02 — Sales · Distribution",t:"A1 Dealer",
+  d:["Distributorlar uchun savdo tizimi: savdo agenti Android ilovasi va markaziy server.","Система продаж для дистрибьюторов: Android-приложение торгового агента и центральный сервер.","A sales system for distributors: an Android app for sales agents and a central server."],
+  w:[["Do'konda buyurtma olish va tovarni shtrix-koddan topish","Internet bo'lmasa ham ishlash, keyin sinxronlash","Do'konlar xaritasi","Rejalashtirilgan vazifalar va Excel hisobotlar"],["Приём заказа в магазине и поиск товара по штрихкоду","Работа без интернета с последующей синхронизацией","Карта магазинов","Задачи по расписанию и отчёты в Excel"],["Taking orders in the store and finding goods by barcode","Working offline, syncing later","Map of stores","Scheduled jobs and Excel reports"]],
+  u:[["Android (Java): CameraX + ML Kit skaner, Room oflayn baza","Spring Boot 2.7, JDBC, MySQL, Quartz, Apache POI","Server A1Dealer asosida V2 sifatida qaytadan yig'ildi"],["Android (Java): сканер CameraX + ML Kit, офлайн-база Room","Spring Boot 2.7, JDBC, MySQL, Quartz, Apache POI","Сервер пересобран как V2 на основе A1Dealer"],["Android (Java): CameraX + ML Kit scanner, Room offline DB","Spring Boot 2.7, JDBC, MySQL, Quartz, Apache POI","Server rebuilt as V2 on top of A1Dealer"]]},
+ {tag:"Case study 03 — IoT · ESP32",t:"Qurilmalar / Devices",
+  d:["Bitta ilova bilan sozlanadigan ESP32 qurilmalar oilasi: qozon, termo, tablo va LoRa.","Семейство устройств на ESP32, настраиваемых одним приложением: котёл, термо, табло и LoRa.","A family of ESP32 devices set up from one app: boiler, thermo, signs and LoRa."],
+  w:[["Qozon: kirish/chiqish suvi harorati, LCD, serverga yuborish","Avtobus tablolari: rangli P10 HUB75 va bir rangli HUB12","LoRa datchiklar va gateway: xonalar bo'yicha harorat va namlik","Flutter ilova: qurilma turini 'info' buyrug'i orqali o'zi aniqlaydi"],["Котёл: температура входа/выхода воды, LCD, отправка на сервер","Табло для остановок: цветные P10 HUB75 и одноцветные HUB12","LoRa-датчики и шлюз: температура и влажность по комнатам","Flutter-приложение сам определяет тип устройства командой 'info'"],["Boiler: inlet/outlet water temperature, LCD, posting to server","Bus-stop signs: colour P10 HUB75 and mono HUB12","LoRa sensors and gateway: temperature and humidity per room","Flutter app detects the device type itself via an 'info' command"]],
+  u:[["GitHub OTA: har 6 soatda tekshiradi, 5 daqiqada ishlamasa qaytadi","LoRa 433 MHz, SF9; AES-128-CTR + HMAC-SHA256, ACK va 3 marta qayta yuborish","Gateway internet uzilsa 64 o'lchovni navbatda saqlaydi","NimBLE, ArduinoJson 7, PIN bilan himoyalangan sozlash"],["GitHub OTA: проверка каждые 6 часов, откат, если за 5 минут не заработало","LoRa 433 МГц, SF9; AES-128-CTR + HMAC-SHA256, ACK и до 3 повторов","Шлюз хранит 64 замера в очереди при обрыве интернета","NimBLE, ArduinoJson 7, настройка под PIN-кодом"],["GitHub OTA: checks every 6 hours, rolls back if not healthy in 5 minutes","LoRa 433 MHz, SF9; AES-128-CTR + HMAC-SHA256, ACK and up to 3 retries","Gateway queues 64 readings when the internet drops","NimBLE, ArduinoJson 7, PIN-protected setup"]]}
+];
+const P=[
+ {n:'erp-startap',c:1,y:2026,s:'Java · TypeScript',d:["Non sexlari uchun ERP SaaS","ERP SaaS для пекарен","ERP SaaS for bakeries"]},
+ {n:'A1Dealer-ServerV2',c:1,y:2026,s:'Spring Boot · MySQL',d:["A1 Dealer server, 2-avlod","Сервер A1 Dealer, 2-е поколение","A1 Dealer server, gen 2"]},
+ {n:'A1DealerServer-main',c:1,y:2026,s:'Java',d:["A1 Dealer, birinchi server","A1 Dealer, первый сервер","A1 Dealer, first server"]},
+ {n:'a1sale',c:1,y:2026,s:'—',d:["A1 Sale savdo platformasi","Торговая платформа A1 Sale","A1 Sale commerce platform"]},
+ {n:'A1magazinDemo',c:1,y:2024,s:'—',d:["A1 Magazin demo","Демо A1 Magazin","A1 Magazin demo"]},
+ {n:'A1magazin',c:1,y:2023,s:'—',d:["Do'kon uchun savdo dasturi","Программа для магазина","Shop sales app"]},
+ {n:'A1deller_magazin_mobil',c:2,y:2026,s:'Android · Room · ML Kit',d:["Savdo agenti ilovasi","Приложение торгового агента","Sales-agent app"]},
+ {n:'flautter_kalkulator',c:2,y:2026,s:'Flutter',d:["Kalkulyator","Калькулятор","Calculator"]},
+ {n:'fase_terminal',c:2,y:2026,s:'—',d:["Terminal ilovasi","Терминальное приложение","Terminal app"]},
+ {n:'A1kafe_Desktop',c:2,y:2024,s:'C# WPF',d:["Kafe uchun desktop dastur","Десктоп для кафе","Café desktop app"]},
+ {n:'C-wpf-barcode---Qrcode',c:2,y:2024,s:'C# WPF',pub:1,d:["Shtrix-kod va QR","Штрихкоды и QR","Barcodes and QR"]},
+ {n:'qurilmalar',c:3,y:2026,s:'C++ · Dart',d:["Qurilmalar oilasi va sozlash ilovasi","Семейство устройств и приложение","Device family and setup app"]},
+ {n:'kozon-firmware',c:3,y:2026,s:'C++ · ESP32',d:["Qozon datchigi proshivkasi, OTA","Прошивка датчика котла, OTA","Boiler sensor firmware, OTA"]},
+ {n:'kozon-firmware-bin',c:3,y:2026,s:'bin · OTA',pub:1,d:["Tayyor proshivkalar","Готовые прошивки","Built firmware releases"]},
+ {n:'termo',c:3,y:2026,s:'—',d:["Harorat datchigi","Термодатчик","Temperature sensor"]},
+ {n:'tablo',c:3,y:2026,s:'—',d:["LED tablo","LED-табло","LED sign"]},
+ {n:'arduino_tovush',c:3,y:2026,s:'Arduino',d:["Arduino'da tovush","Звук на Arduino","Sound on Arduino"]},
+ {n:'Multimodulebot',c:4,y:2026,s:'Telegram API',d:["Modulli Telegram bot","Модульный Telegram-бот","Modular Telegram bot"]},
+ {n:'ai_model',c:4,y:2026,s:'—',d:["AI model tajribasi","Эксперименты с ИИ","AI model experiments"]},
+ {n:'Quran-bot',c:4,y:2025,s:'Telegram API',d:["Qur'on uchun bot","Бот для Корана","Quran bot"]}
+];
+const STK=['Java','Spring Boot','PostgreSQL','React','TypeScript','Android','Flutter','C#','ESP32'];
+const STK2=['LoRa','BLE','Docker','Redis','Expo','MySQL','Arduino','OTA','PWA'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const LI={uz:0,ru:1,en:2};
+let L='uz',cur=0,view='list';
+try{const s=localStorage.getItem('ly-lang');if(T[s])L=s;else{const n=(navigator.language||'').slice(0,2);if(n==='ru')L='ru';else if(n==='en')L='en'}}catch(e){}
+
+const rows=()=>{
+  const t=T[L],list=P.filter(p=>!cur||p.c===cur);
+  $('filters').innerHTML=t.cats.map((n,i)=>`<button type="button" data-c="${i}" aria-pressed="${cur===i}">${esc(n)}</button>`).join('');
+  $('acount').textContent=P.length;
+  const go=p=>p.pub?`<a class="arrow" href="https://github.com/lutfulloyunus/${esc(p.n)}" aria-label="GitHub">↗</a>`:`<span class="arrow" title="Private">●</span>`;
+  $('rows').innerHTML=list.map((p,i)=>`<tr><td class="no">${String(list.length-i).padStart(2,'0')}</td><td class="nm">${esc(p.n)}<small>${esc(p.d[LI[L]])}</small></td><td class="st">${esc(p.s)}</td><td class="ty">${esc(t.types[p.c])}</td><td class="yr">${p.y}</td><td class="go">${go(p)}</td></tr>`).join('');
+  $('agrid').innerHTML=list.map((p,i)=>`<article class="ac"><div class="r"><span>${String(list.length-i).padStart(2,'0')} · ${esc(t.types[p.c])}</span><span>${p.y}</span></div><h3>${esc(p.n)}</h3><p>${esc(p.d[LI[L]])}</p><div class="r"><span>${esc(p.s)}</span>${go(p)}</div></article>`).join('');
+  $('alist').hidden=view!=='list';$('agrid').hidden=view!=='grid';
+  document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+};
+const apply=()=>{
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.innerHTML=v});
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('spinT').textContent=t.spin;
+  $('stats').innerHTML=t.st.map(s=>`<div class="stat rv"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+  $('introP').innerHTML=t.intro.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+  $('erpRows').innerHTML=[[92,'1 680'],[78,'720'],[55,'330'],[34,'130'],[12,'10']].map((r,i)=>`<div class="rw"><em>${esc(t.erp[i])}</em><div class="tr"><b style="width:${r[0]}%"></b></div><span>${r[1]}</span></div>`).join('');
+  $('route').innerHTML=t.stops.map((s,i)=>`<div class="it"><i style="background:#e3f7ee;color:#0e7a52">${i+1}</i><div><em>${esc(s)}</em><small>${[120,80,60][i]} ${esc(t.pcs)}</small></div></div>`).join('');
+  $('order').innerHTML=[['CC','Coca-Cola 1,5 l',12,'168 000'],['NS','Nestle 0,5 l',24,'96 000'],['LS','Lays 90 g',10,'150 000'],['SN','Snickers 50 g',20,'180 000']].map(o=>`<div class="it"><i>${o[0]}</i><div><em>${esc(o[1])}</em><small>${o[2]} ${esc(t.pcs)}</small></div><span>${o[3]}</span></div>`).join('')+`<div class="it" style="background:#111826;color:#fff"><i style="background:#ff5a3c;color:#fff">Σ</i><div><em>${esc(t.total)}</em><small style="color:#aab4c5">${esc(t.kinds)}</small></div><span>594 000</span></div>`;
+  $('posG').innerHTML=t.menu.map(m=>`<div><b>${esc(m[0])}</b><small>${m[1]}</small></div>`).join('');
+  $('posC').innerHTML=`<b>${esc(t.chk)}</b>`+t.menu.slice(0,3).map(m=>`<p><span>${esc(m[0])}</span><span>${m[1]}</span></p>`).join('')+`<div class="tot"><span>Σ</span><span>88 000</span></div>`;
+  $('capg').innerHTML=t.caps.map((c,i)=>`<div class="cap rv"><b>0${i+1}</b><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('tl').innerHTML=t.xp.map(x=>`<li><small>${esc(x[0])}</small><h3>${esc(x[1])}<em>${esc(x[2])}</em></h3><div class="where">${esc(x[3])}</div><p>${esc(x[4])}</p><ul class="tags">${x[5].map(g=>`<li>${esc(g)}</li>`).join('')}</ul></li>`).join('');
+  $('ok').textContent='';rows();observe();reveal();timeline();rail();
+};
+const mq=(id,a)=>{const h=a.map(x=>`<span>${esc(x)}</span>`).join('');$(id).innerHTML=h+h};
+mq('m1',STK);mq('m2',STK2);
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('ly-lang',L)}catch(e){}apply()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.c;rows()}});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;rows()}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://t.me/lutfulloyunus');$('ok').textContent=T[L].copied}catch(e){$('ok').textContent=T[L].nocopy}});
+$('yr').textContent=new Date().getFullYear();
+
+/* QR art for the mini card (decorative pattern) */
+{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let q='<rect width="29" height="29" fill="#fff"/>';const fd=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+for(let y=0;y<29;y++)for(let x=0;x<29;x++){const f=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!f&&r()>.52)q+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`}
+$('qrS').innerHTML=q+fd(0,0)+fd(22,0)+fd(0,22)}
+
+/* case-study dialog */
+const dlg=$('dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(!b)return;const c=CASES[+b.dataset.case],i=LI[L],t=T[L];
+  $('dlgB').innerHTML=`<div class="lbl">${esc(c.tag)}</div><h3>${esc(c.t)}</h3><p style="color:var(--mute);max-width:40em;margin:0">${esc(c.d[i])}</p><div class="cols"><div><h4>${esc(t.dW)}</h4><ul>${c.w[i].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>${esc(t.dU)}</h4><ul>${c.u[i].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+$('dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* clocks */
+const tick=()=>{try{const v=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date());$('clock').textContent=v;$('clock2').textContent=v}catch(e){}};
+tick();setInterval(tick,15000);
+
+/* reveal on enter */
+let rvIo=null;
+function observe(){
+  const els=document.querySelectorAll('.rv:not(.in)');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  if(!rvIo)rvIo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvIo.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach((e,i)=>{e.style.transitionDelay=(e.parentElement.classList.contains('capg')||e.parentElement.classList.contains('stats')?(i%4)*.08:0)+'s';rvIo.observe(e)});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')}),60);
+}
+/* intro words */
+function reveal(){
+  const ws=document.querySelectorAll('#introP .w');if(!ws.length)return;
+  if(reduce){ws.forEach(w=>w.style.setProperty('--o',1));return}
+  const r=$('introP').getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.2)));
+  const n=Math.round(p*ws.length*1.1);
+  ws.forEach((w,i)=>w.style.setProperty('--o',i<n?1:.15));
+}
+/* experience line */
+function timeline(){
+  const tl=$('tl');if(!tl)return;const r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+  const p=Math.min(100,Math.max(0,(mid-r.top)/r.height*100));tl.style.setProperty('--p',p+'%');
+  tl.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top<mid));
+}
+/* rail + nav spy */
+const secs=[...document.querySelectorAll('[data-n]')];
+function rail(){
+  let a=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.4)a=s}
+  $('railN').textContent=a.dataset.n;$('railT').textContent=T[L][a.dataset.k]||'';
+  const id=a.id;document.querySelectorAll('#links a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id||(id==='caps'&&l.getAttribute('href')==='#archive')&&false));
+}
+addEventListener('scroll',()=>{reveal();timeline();rail()},{passive:true});
+
+/* theme */
+const root=document.documentElement;
+const isDark=()=>{const a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const syncTheme=()=>root.classList.toggle('is-dark',isDark());
+try{const th=localStorage.getItem('ly-theme');if(th==='dark'||th==='light')root.setAttribute('data-theme',th)}catch(e){}
+syncTheme();
+new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);
+$('theme').addEventListener('click',()=>{const n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('ly-theme',n)}catch(e){}});
+
+/* cursor, tilt, magnetic */
+if(fine&&!reduce){
+  const c=$('cur');let cx=innerWidth/2,cy=innerHeight/2,x=cx,y=cy;
+  addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY});
+  document.addEventListener('pointerover',e=>c.classList.toggle('big',!!e.target.closest('a,button')));
+  const cl=()=>{x+=(cx-x)*.2;y+=(cy-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(cl)};cl();
+  document.querySelectorAll('.tilt').forEach(el=>{const st=el.closest('.stage');
+    st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});
+    st.addEventListener('pointerleave',()=>{el.style.transform=''})});
+  const b=$('blob');
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transform=''});
+}else{$('cur').remove()}
+
+/* LCD */
+let tIn=72.4,tOut=55.1;
+if(!reduce)setInterval(()=>{tIn=Math.max(60,Math.min(85,tIn+(Math.random()-.45)));tOut=Math.max(40,Math.min(tIn-8,tOut+(Math.random()-.5)*.8));$('lcd').textContent=`IN   ${tIn.toFixed(1)}°C  ▲\nOUT  ${tOut.toFixed(1)}°C  WiFi`},2000);
+
+apply();
+
+/* hero flowing field */
+(()=>{
+  const cv=$('field');const gl=cv.getContext('webgl');if(!gl)return;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform float dk;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 q=uv*1.4+m*.3;
+    vec2 a=vec2(fb(q+t*.04),fb(q+vec2(5.2,1.3)-t*.035));
+    vec2 b=vec2(fb(q+3.*a+vec2(1.7,9.2)+t*.05),fb(q+3.*a+vec2(8.3,2.8)));
+    float f=fb(q+3.*b);
+    float x=gl_FragCoord.x/r.x,y=gl_FragCoord.y/r.y;
+    float mask=smoothstep(.3,1.15,x*.95+y*.35);
+    vec3 base=mix(vec3(.953,.949,.933),vec3(.031,.031,.039),dk);
+    vec3 c1=mix(vec3(.72,.66,1.),vec3(.25,.2,.75),dk);
+    vec3 c2=mix(vec3(.85,.8,1.),vec3(.45,.38,1.),dk);
+    vec3 col=mix(base,c1,clamp(f*f*2.2,0.,1.)*mask);
+    col=mix(col,c2,clamp(length(b)*b.x*1.2-.35,0.,1.)*mask*.8);
+    float vein=smoothstep(.02,.0,abs(fb(q*2.+b*2.)-.5))*mask;
+    col+=vein*mix(vec3(.15),vec3(.25,.22,.5),dk);
+    col+=(h(gl_FragCoord.xy+t)-.5)*.04;
+    gl_FragColor=vec4(col,1.);}`;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),ud=gl.getUniformLocation(pr,'dk'),um=gl.getUniformLocation(pr,'m');
+  let mx=0,my=0,tx=0,ty=0,dk=root.classList.contains('is-dark')?1:0,vis=true;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  const size=()=>{cv.width=Math.max(1,Math.round(cv.clientWidth*.55));cv.height=Math.max(1,Math.round(cv.clientHeight*.55));gl.viewport(0,0,cv.width,cv.height)};
+  const fieldRo=new ResizeObserver(size);fieldRo.observe(cv);size();
+  const fieldIo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});fieldIo.observe(cv);
+  const t0=performance.now();
+  const draw=now=>{mx+=(tx-mx)*.03;my+=(ty-my)*.03;dk+=((root.classList.contains('is-dark')?1:0)-dk)*.08;
+    gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,reduce?6:(now-t0)/1000);gl.uniform1f(ud,dk);gl.uniform2f(um,mx,-my);gl.drawArrays(gl.TRIANGLES,0,3)};
+  if(reduce){draw(0);new MutationObserver(()=>{dk=root.classList.contains('is-dark')?1:0;draw(0)}).observe(root,{attributes:true})}
+  else{const fr=now=>{requestAnimationFrame(fr);if(vis)draw(now)};requestAnimationFrame(fr)}
+})();
+
+/* three.js board as the "portrait" */
+window.startScene=()=>{
+  const host=$('scene'),cv=$('gl');
+  if(!window.THREE)return;
+  let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(34,1,.1,100);
+  S.add(new THREE.AmbientLight(0x8899bb,.6));
+  const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,6);S.add(dl);
+  const pb=new THREE.PointLight(0xb9a7ff,2.4,14);pb.position.set(-3,2,2);S.add(pb);
+  const pc=new THREE.PointLight(0xff7a2e,1.4,12);pc.position.set(3.5,1.5,-1);S.add(pc);
+  const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+  const G=new THREE.Group();S.add(G);
+  const boardTex=tex(1024,680,(g,w,h)=>{g.fillStyle='#100f18';g.fillRect(0,0,w,h);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;g.lineCap='round';g.lineJoin='round';
+    for(let i=0;i<46;i++){const y=r()*h,x=r()<.5?0:w,ex=x+(x?-1:1)*(80+r()*180),mx=w/2+(r()-.5)*160,my=h/2+(r()-.5)*140;g.strokeStyle=i%3?'#9d8bff':'#ff8a4d';g.globalAlpha=i%3?.85:.7;g.lineWidth=i%4?3:6;g.beginPath();g.moveTo(x,y);g.lineTo(ex,y);g.lineTo(mx,my);g.stroke();g.globalAlpha=1;g.fillStyle='#e2b048';g.beginPath();g.arc(ex,y,5,0,7);g.fill()}
+    for(let i=0;i<120;i++){g.fillStyle='#e2b04899';g.beginPath();g.arc(r()*w,r()*h,3,0,7);g.fill()}
+    g.strokeStyle='#ffffff44';g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.fillStyle='#ffffffaa';g.font='500 22px monospace';g.fillText('LUTFULLOYUNUS · ESP32 / LoRa / BLE',34,h-34)});
+  const dark=new THREE.MeshStandardMaterial({color:0x0e0d15});
+  G.add(new THREE.Mesh(new THREE.BoxGeometry(6.4,.16,4.2),[dark,dark,new THREE.MeshStandardMaterial({map:boardTex,emissive:0xffffff,emissiveMap:boardTex,emissiveIntensity:.35,roughness:.6,metalness:.2}),dark,dark,dark]));
+  const chipTex=tex(256,256,(g,w,h)=>{g.fillStyle='#14131b';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='300 92px Geist, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('LY',w/2,h/2-8);g.font='500 18px monospace';g.fillStyle='#9d96b8';g.fillText('FULL-STACK · IoT',w/2,h/2+60)});
+  const cm=new THREE.MeshStandardMaterial({color:0x14131b,roughness:.5});
+  const chip=new THREE.Mesh(new THREE.BoxGeometry(1.7,.26,1.7),[cm,cm,new THREE.MeshStandardMaterial({map:chipTex,roughness:.4,metalness:.3}),cm,cm,cm]);chip.position.y=.21;G.add(chip);
+  const pinG=new THREE.BoxGeometry(.08,.06,.26),pinM=new THREE.MeshStandardMaterial({color:0xd9b25a,metalness:.9,roughness:.25});
+  for(let i=0;i<8;i++){const o=-.7+i*.2;[1,-1].forEach(s=>{const a=new THREE.Mesh(pinG,pinM);a.position.set(o,.12,s*.98);G.add(a);const b2=new THREE.Mesh(pinG,pinM);b2.rotation.y=Math.PI/2;b2.position.set(s*.98,.12,o);G.add(b2)})}
+  const capM=new THREE.MeshStandardMaterial({color:0x2d2c3a,roughness:.5});
+  [[-2.3,1.3],[-2.6,-1.2],[2.4,1.4],[1.9,-1.4],[-1.5,-1.6],[2.7,.1]].forEach(([x,z],i)=>{const m=new THREE.Mesh(i%2?new THREE.CylinderGeometry(.18,.18,.42,20):new THREE.BoxGeometry(.6,.18,.4),capM);m.position.set(x,i%2?.29:.17,z);G.add(m)});
+  const fl=[];const addF=(m,x,y,z,ry,sp)=>{m.position.set(x,y,z);m.rotation.y=ry;m.userData={y,sp,ph:Math.random()*6};G.add(m);fl.push(m)};
+  const phoneTex=tex(240,480,(g,w,h)=>{g.fillStyle='#f4f6fa';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#ff9a3c');gr.addColorStop(1,'#ff5a3c');g.fillStyle=gr;g.fillRect(12,30,w-24,70);g.fillStyle='#fff';g.font='600 22px sans-serif';g.fillText('A1 Dealer',26,72);for(let i=0;i<5;i++){g.fillStyle='#fff';g.fillRect(12,114+i*62,w-24,52);g.fillStyle='#ffe6d6';g.fillRect(22,124+i*62,32,32);g.fillStyle='#111826';g.fillRect(64,128+i*62,90,9);g.fillStyle='#98a3b6';g.fillRect(64,144+i*62,50,7)}g.fillStyle='#111826';g.fillRect(12,h-60,w-24,44)});
+  const pm=new THREE.MeshStandardMaterial({color:0x1b1f28,metalness:.7,roughness:.3});
+  addF(new THREE.Mesh(new THREE.BoxGeometry(1.05,2.1,.09),[pm,pm,pm,pm,new THREE.MeshStandardMaterial({map:phoneTex,emissive:0xffffff,emissiveMap:phoneTex,emissiveIntensity:.45}),pm]),-2.4,2.3,.6,.45,1);
+  const srv=new THREE.Group(),sm=new THREE.MeshStandardMaterial({color:0x1d1b2b,metalness:.6,roughness:.35}),l1=new THREE.MeshBasicMaterial({color:0x3fd98b}),l2=new THREE.MeshBasicMaterial({color:0xb9a7ff});
+  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,.34,.9),sm);b.position.y=i*.42;srv.add(b);for(let k=0;k<3;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.02),k?l2:l1);l.position.set(-.5+k*.16,i*.42,.46);srv.add(l)}}
+  addF(srv,2.5,1.9,.4,-.5,.8);
+  const lc=document.createElement('canvas');lc.width=512;lc.height=64;const lg=lc.getContext('2d');const ledTex=new THREE.CanvasTexture(lc);
+  const msg='SALOM · ПРИВЕТ · HELLO · ERP · MOBILE · IoT · ';lg.font='bold 13px monospace';const mw=Math.ceil(lg.measureText(msg).width);
+  const mc=document.createElement('canvas');mc.width=mw;mc.height=16;const mg=mc.getContext('2d');mg.fillStyle='#000';mg.fillRect(0,0,mw,16);mg.fillStyle='#fff';mg.font='bold 13px monospace';mg.textBaseline='middle';mg.fillText(msg,0,9);const md=mg.getImageData(0,0,mw,16).data;
+  let ls=0;const drawLed=()=>{lg.fillStyle='#0a0a0a';lg.fillRect(0,0,512,64);for(let x=0;x<128;x++){const sx=(x+ls)%mw;for(let y=0;y<16;y++){lg.fillStyle=md[(y*mw+sx)*4]>110?'#ff6a3c':'#2a1410';lg.fillRect(x*4+.5,y*4+.5,3,3)}}ledTex.needsUpdate=true};drawLed();
+  const gm=new THREE.MeshStandardMaterial({color:0x22262e,metalness:.5,roughness:.4});
+  addF(new THREE.Mesh(new THREE.BoxGeometry(2.6,.62,.14),[gm,gm,gm,gm,new THREE.MeshBasicMaterial({map:ledTex}),gm]),0,3.1,-1.2,0,.6);
+  let tx=0,ty=0,rx=0,ry=0;
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.position.set(0,7.2,13.5);C.lookAt(0,1.1,0);C.updateProjectionMatrix()};
+  const sceneRo=new ResizeObserver(size);sceneRo.observe(host);size();
+  let vis=false,last=0;const sceneIo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});sceneIo.observe(host);
+  const t0=performance.now();
+  const frame=now=>{requestAnimationFrame(frame);if(!vis)return;const t=(now-t0)/1000;
+    rx+=(ty*.3-rx)*.05;ry+=(tx*.8-ry)*.05;G.rotation.y=-.55+Math.sin(t*.25)*.2+ry;G.rotation.x=rx;
+    fl.forEach(f=>{f.position.y=f.userData.y+Math.sin(t*f.userData.sp+f.userData.ph)*.16});
+    if(now-last>55){ls=(ls+1)%mw;drawLed();last=now}R.render(S,C)};
+  if(reduce){G.rotation.y=-.55;R.render(S,C)}else requestAnimationFrame(frame);
+};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>window.startScene())"></script>
+</body>
+</html>
