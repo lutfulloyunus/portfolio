@@ -1,13 +1,20 @@
-# Portfolio — Lutfullo Yunusxo'jayev
+# Portfolio: Lutfullo Yunusxo'jayev
 
-Shaxsiy portfolio sayti: loyihalar, tajriba, texnologiyalar va aloqa.
+**Live: [lutfulloyunus.uz](https://lutfulloyunus.uz)**
 
-- Bitta `index.html` fayl (HTML, CSS, JS), qurish shart emas
-- UZ / RU / EN tillari, tungi va kunduzgi rejim
-- Animatsiyalar va 3D sahna (three.js)
+[![Portfolio home page](docs/preview.jpg)](https://lutfulloyunus.uz)
 
-## Ishga tushirish
-`index.html` faylini brauzerda oching.
+Personal site with my projects, experience and contact details.
 
-## Aloqa
+- One `index.html` file with HTML, CSS and JavaScript, no build step
+- Three interface languages: UZ, RU, EN
+- Dark and light themes
+- Animations and a 3D scene with three.js
+
+## Run
+
+Open `index.html` in a browser.
+
+## Contact
+
 Telegram: [@lutfulloyunus](https://t.me/lutfulloyunus)
